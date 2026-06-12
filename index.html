@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirito Italiano – Monopoli | Bomboniere, Regali & Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0A0A0A;
+  --bg2: #111111;
+  --bg3: #181818;
+  --card: #1C1C1C;
+  --card-hover: #242424;
+  --gold: #C9A84C;
+  --gold-light: #E2C46A;
+  --gold-dark: #8A6E28;
+  --cream: #F5ECD7;
+  --white: #FFFFFF;
+  --text: #EDE8E0;
+  --text2: #A8A0944;
+  --muted: #666;
+  --border: #282828;
+  --rose: #C0876B;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Inter', sans-serif;
+  --tr: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-gold: 0 8px 32px rgba(201,168,76,0.25);
+  --r: 14px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: var(--sans); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* ===== PRELOADER ===== */
+#preloader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#preloader.hide { opacity: 0; visibility: hidden; }
+.pre-logo { font-family: var(--serif); font-size: 2.2rem; color: var(--gold); letter-spacing: 3px; }
+.pre-logo span { color: var(--cream); }
+.pre-bar { width: 200px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.pre-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); border-radius: 2px; animation: preload 1.8s ease forwards; }
+@keyframes preload { from { width: 0; } to { width: 100%; } }
+
+/* ===== HEADER ===== */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  transition: var(--tr);
+}
+header.scrolled { height: 60px; background: rgba(10,10,10,0.97); }
+.logo {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+  color: var(--gold); letter-spacing: 2px;
+  display: flex; flex-direction: column; line-height: 1.1;
+}
+.logo sub { font-family: var(--sans); font-size: 0.55rem; letter-spacing: 5px; color: var(--muted); text-transform: uppercase; font-weight: 400; }
+nav { display: flex; gap: 2rem; align-items: center; }
+nav a {
+  font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text); font-weight: 500;
+  position: relative; padding-bottom: 4px;
+  transition: var(--tr);
+}
+nav a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: var(--tr);
+}
+nav a:hover { color: var(--gold); }
+nav a:hover::after { width: 100%; }
+.header-actions { display: flex; align-items: center; gap: 1.2rem; }
+.header-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text); font-size: 1rem;
+  background: var(--bg3); border: 1px solid var(--border);
+  transition: var(--tr); position: relative;
+}
+.header-btn:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.cart-badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold); color: var(--bg);
+  font-size: 0.65rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+.hamburger { display: none; flex-direction: column; gap: 5px; }
+.hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--tr); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding-top: 72px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(192,135,107,0.06) 0%, transparent 50%),
+              linear-gradient(135deg, #0A0A0A 0%, #111111 50%, #0D0D0D 100%);
+}
+.hero-particles { position: absolute; inset: 0; pointer-events: none; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--gold); opacity: 0;
+  animation: float var(--dur, 8s) var(--delay, 0s) infinite ease-in-out;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.4; }
+  50% { transform: translateY(-60px) scale(1.1); opacity: 0.6; }
+  80% { opacity: 0.2; }
+}
+.hero-content {
+  position: relative; z-index: 1;
+  text-align: center; padding: 0 5%;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-size: 0.75rem; letter-spacing: 6px; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  opacity: 0; animation: fadeUp 0.8s 0.3s ease forwards;
+}
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold-dark); }
+.hero-title {
+  font-family: var(--serif); font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 900;
+  line-height: 1.05; color: var(--cream); margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.5s ease forwards;
+}
+.hero-title .accent { color: var(--gold); font-style: italic; }
+.hero-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.15rem); color: var(--muted);
+  font-weight: 300; line-height: 1.7; margin-bottom: 3rem;
+  max-width: 540px; margin-left: auto; margin-right: auto;
+  opacity: 0; animation: fadeUp 0.8s 0.7s ease forwards;
+}
+.hero-ctas {
+  display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.8s 0.9s ease forwards;
+}
+.btn-primary {
+  padding: 16px 40px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: var(--bg); font-weight: 600; font-size: 0.9rem;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: var(--tr); box-shadow: var(--shadow-gold);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.4); }
+.btn-outline {
+  padding: 15px 40px; border-radius: 50px;
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold); font-weight: 500; font-size: 0.9rem;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: var(--tr); backdrop-filter: blur(10px);
+}
+.btn-outline:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--muted); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+.hero-scroll i { font-size: 0.9rem; }
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== MARQUEE ===== */
+.marquee-strip {
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  padding: 14px 0; overflow: hidden;
+}
+.marquee-inner {
+  display: flex; gap: 3rem; white-space: nowrap;
+  animation: marquee 25s linear infinite;
+}
+.marquee-inner span {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--bg); flex-shrink: 0;
+}
+.marquee-inner i { font-size: 0.6rem; color: rgba(10,10,10,0.5); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== SECTIONS COMMON ===== */
+section { padding: 100px 5%; }
+.section-label {
+  font-size: 0.72rem; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; color: var(--cream); line-height: 1.2; margin-bottom: 1rem;
+}
+.section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 500px; }
+
+/* ===== CATEGORIES ===== */
+.categories-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px; margin-top: 4rem;
+  border-radius: var(--r); overflow: hidden;
+}
+.cat-card {
+  position: relative; height: 340px; overflow: hidden; cursor: pointer;
+  transition: var(--tr);
+}
+.cat-card:first-child { grid-column: span 2; }
+.cat-card:last-child { grid-column: span 3; height: 260px; }
+.cat-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.6s ease;
+}
+.cat-card:hover .cat-bg { transform: scale(1.06); }
+.cat-card-c1 .cat-bg { background: linear-gradient(135deg, #1A1008 0%, #2D1F0A 40%, #1A0F05 100%); }
+.cat-card-c2 .cat-bg { background: linear-gradient(135deg, #0D1A0D 0%, #0A1F15 40%, #061208 100%); }
+.cat-card-c3 .cat-bg { background: linear-gradient(135deg, #0D0D1A 0%, #151020 40%, #0A0A14 100%); }
+.cat-card-c4 .cat-bg { background: linear-gradient(135deg, #1A080D 0%, #200A0F 40%, #130506 100%); }
+.cat-card-c5 .cat-bg { background: linear-gradient(135deg, #101A1A 0%, #0A1818 40%, #050E0E 100%); }
+.cat-card-c6 .cat-bg { background: linear-gradient(135deg, #1A1A08 0%, #1F1F0A 40%, #121205 100%); }
+.cat-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+}
+.cat-deco {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -70%);
+  font-size: 4rem; opacity: 0.12;
+  transition: var(--tr);
+}
+.cat-card:hover .cat-deco { opacity: 0.22; transform: translate(-50%, -75%) scale(1.1); }
+.cat-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 28px 32px; z-index: 1;
+}
+.cat-tag {
+  font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.cat-name {
+  font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: var(--cream);
+  margin-bottom: 8px; line-height: 1.2;
+}
+.cat-count { font-size: 0.8rem; color: var(--muted); }
+.cat-arrow {
+  position: absolute; top: 28px; right: 28px;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 0.9rem;
+  transition: var(--tr);
+}
+.cat-card:hover .cat-arrow { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+/* ===== PRODUCTS ===== */
+.products-section { background: var(--bg2); }
+.products-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem; }
+.filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.filter-tab {
+  padding: 9px 22px; border-radius: 50px; font-size: 0.8rem;
+  letter-spacing: 0.5px; font-weight: 500;
+  border: 1px solid var(--border); color: var(--muted);
+  transition: var(--tr);
+}
+.filter-tab:hover { border-color: var(--gold); color: var(--gold); }
+.filter-tab.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 600; }
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.product-card {
+  background: var(--card); border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--border); transition: var(--tr);
+  position: relative;
+}
+.product-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.3); box-shadow: var(--shadow-gold); }
+.product-img {
+  height: 240px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.product-img-bg { position: absolute; inset: 0; transition: transform 0.5s ease; }
+.product-card:hover .product-img-bg { transform: scale(1.05); }
+.product-emoji {
+  position: relative; z-index: 1;
+  font-size: 4.5rem; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+  transition: var(--tr);
+}
+.product-card:hover .product-emoji { transform: scale(1.1) translateY(-4px); }
+.product-badge {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  padding: 5px 12px; border-radius: 50px; font-size: 0.68rem;
+  font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.badge-new { background: var(--gold); color: var(--bg); }
+.badge-sale { background: #C0392B; color: #fff; }
+.badge-best { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.product-actions {
+  position: absolute; bottom: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 8px;
+  opacity: 0; transform: translateY(8px); transition: var(--tr);
+}
+.product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+.action-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(10,10,10,0.8); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; transition: var(--tr);
+}
+.action-btn:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.product-body { padding: 18px 20px 20px; }
+.product-brand { font-size: 0.65rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+.product-name { font-family: var(--serif); font-size: 1.05rem; color: var(--cream); margin-bottom: 8px; line-height: 1.3; }
+.product-stars { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+.stars { color: var(--gold); font-size: 0.7rem; }
+.review-count { font-size: 0.72rem; color: var(--muted); }
+.product-price { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.price-current { font-size: 1.3rem; font-weight: 700; color: var(--gold); }
+.price-old { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+.add-to-cart {
+  width: 100%; padding: 12px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  transition: var(--tr); display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.add-to-cart:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.add-to-cart.added { background: #1a3a1a; border-color: #2ECC71; color: #2ECC71; }
+
+/* ===== BRANDS ===== */
+.brands-section { text-align: center; padding: 80px 5%; }
+.brands-grid { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 4rem; }
+.brand-card {
+  width: 180px; height: 100px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r); display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 6px;
+  transition: var(--tr); cursor: pointer;
+}
+.brand-card:hover { border-color: var(--gold); background: var(--card-hover); transform: translateY(-4px); box-shadow: var(--shadow-gold); }
+.brand-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--cream); letter-spacing: 3px; }
+.brand-sub { font-size: 0.6rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+/* ===== ABOUT ===== */
+.about-section {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+  background: var(--bg3);
+}
+.about-visual {
+  position: relative; height: 560px; border-radius: 20px; overflow: hidden;
+}
+.about-visual-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1A1008 0%, #2D2010 50%, #1A1008 100%);
+}
+.about-deco {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 9rem; opacity: 0.08;
+}
+.about-visual-content {
+  position: absolute; inset: 0; padding: 40px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.about-stat { display: flex; flex-direction: column; margin-bottom: 24px; }
+.stat-number { font-family: var(--serif); font-size: 3.5rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+.about-badge {
+  position: absolute; top: 32px; right: 32px;
+  width: 110px; height: 110px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  flex-direction: column; text-align: center;
+  color: var(--bg); padding: 10px;
+}
+.badge-num { font-family: var(--serif); font-size: 1.8rem; font-weight: 900; line-height: 1; }
+.badge-txt { font-size: 0.58rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; line-height: 1.3; margin-top: 3px; }
+.about-text .section-title { margin-bottom: 1.5rem; }
+.about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; font-size: 0.95rem; }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+.about-feat {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px; background: var(--card); border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.feat-icon { color: var(--gold); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+.feat-text strong { display: block; font-size: 0.85rem; color: var(--cream); margin-bottom: 3px; }
+.feat-text span { font-size: 0.75rem; color: var(--muted); }
+.about-info {
+  display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.info-item { display: flex; align-items: center; gap: 10px; }
+.info-item i { color: var(--gold); font-size: 0.9rem; }
+.info-item span { font-size: 0.82rem; color: var(--muted); }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { background: var(--bg2); text-align: center; }
+.testimonials .section-label, .testimonials .section-title { margin-left: auto; margin-right: auto; text-align: center; }
+.testimonials .section-label { justify-content: center; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+.testi-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 32px 28px; text-align: left;
+  transition: var(--tr);
+}
+.testi-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+.testi-stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.85rem; }
+.testi-text {
+  font-size: 0.92rem; color: var(--muted); line-height: 1.7;
+  margin-bottom: 1.5rem; font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 700; font-family: var(--serif);
+  color: var(--bg);
+}
+.testi-name { font-size: 0.88rem; font-weight: 600; color: var(--cream); }
+.testi-event { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+/* ===== NEWSLETTER ===== */
+.newsletter {
+  background: linear-gradient(135deg, #110D04 0%, #1A1508 50%, #110D04 100%);
+  text-align: center; padding: 80px 5%;
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.newsletter .section-title { color: var(--cream); margin-bottom: 1rem; }
+.newsletter p { color: var(--muted); margin-bottom: 2.5rem; }
+.newsletter-form {
+  display: flex; gap: 0; max-width: 480px; margin: 0 auto;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 50px; overflow: hidden; padding: 5px;
+}
+.newsletter-form input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-size: 0.9rem; padding: 10px 20px;
+  font-family: var(--sans);
+}
+.newsletter-form input::placeholder { color: var(--muted); }
+.newsletter-form button {
+  padding: 12px 28px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: var(--bg); font-weight: 600; font-size: 0.82rem;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  transition: var(--tr);
+}
+.newsletter-form button:hover { box-shadow: 0 4px 20px rgba(201,168,76,0.4); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: #080808; padding: 70px 5% 30px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+.footer-brand .logo { font-size: 1.6rem; margin-bottom: 1rem; display: inline-flex; }
+.footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; max-width: 280px; }
+.social-links { display: flex; gap: 10px; }
+.social-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--border); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: var(--tr);
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+.footer-col h4 {
+  font-family: var(--serif); font-size: 1rem; color: var(--cream);
+  margin-bottom: 1.2rem; font-weight: 600;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 0.82rem; color: var(--muted); transition: var(--tr); display: flex; align-items: center; gap: 6px; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-col ul li a i { font-size: 0.7rem; color: var(--gold); }
+.footer-contact { display: flex; flex-direction: column; gap: 12px; }
+.contact-item { display: flex; align-items: flex-start; gap: 10px; }
+.contact-item i { color: var(--gold); font-size: 0.85rem; margin-top: 3px; flex-shrink: 0; }
+.contact-item span { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: 0.78rem; color: var(--muted); }
+.footer-copy span { color: var(--gold); }
+.footer-payments { display: flex; gap: 8px; }
+.payment-icon {
+  padding: 6px 12px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 6px;
+  font-size: 0.7rem; color: var(--muted); font-weight: 500;
+}
+
+/* ===== CART SIDEBAR ===== */
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 2000; opacity: 0; visibility: hidden; transition: var(--tr);
+  backdrop-filter: blur(4px);
+}
+.cart-overlay.open { opacity: 1; visibility: visible; }
+.cart-sidebar {
+  position: fixed; right: 0; top: 0; bottom: 0; z-index: 2001;
+  width: min(420px, 100vw);
+  background: var(--bg2); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.cart-sidebar.open { transform: translateX(0); }
+.cart-header {
+  padding: 24px 24px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-header h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--cream); }
+.cart-close {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); display: flex; align-items: center; justify-content: center;
+  transition: var(--tr);
+}
+.cart-close:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.cart-items { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cart-empty {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px; color: var(--muted);
+}
+.cart-empty i { font-size: 3rem; opacity: 0.3; }
+.cart-empty p { font-size: 0.9rem; }
+.cart-item {
+  display: flex; gap: 14px; padding: 14px;
+  background: var(--card); border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.cart-item-img {
+  width: 70px; height: 70px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+}
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 0.88rem; color: var(--cream); font-weight: 500; margin-bottom: 4px; }
+.cart-item-brand { font-size: 0.7rem; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.cart-item-bottom { display: flex; align-items: center; justify-content: space-between; }
+.cart-item-price { font-size: 1rem; font-weight: 700; color: var(--gold); }
+.cart-qty { display: flex; align-items: center; gap: 8px; }
+.qty-btn {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.8rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--tr);
+}
+.qty-btn:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.qty-num { font-size: 0.88rem; color: var(--cream); min-width: 18px; text-align: center; }
+.cart-footer {
+  padding: 20px 24px; border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.cart-subtotal { display: flex; justify-content: space-between; align-items: center; }
+.cart-subtotal span { font-size: 0.85rem; color: var(--muted); }
+.cart-subtotal strong { font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+.checkout-btn {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: var(--bg); font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 12px; transition: var(--tr);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.checkout-btn:hover { box-shadow: var(--shadow-gold); transform: translateY(-1px); }
+
+/* ===== CHATBOT ===== */
+.chat-fab {
+  position: fixed; bottom: 30px; right: 30px; z-index: 1500;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: var(--bg);
+  box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+  transition: var(--tr); cursor: pointer;
+  border: none;
+}
+.chat-fab:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(201,168,76,0.5); }
+.chat-fab .chat-notif {
+  position: absolute; top: -2px; right: -2px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #E74C3C; border: 2px solid var(--bg);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.chat-window {
+  position: fixed; bottom: 105px; right: 30px; z-index: 1500;
+  width: min(380px, calc(100vw - 40px));
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  display: none; flex-direction: column;
+  transform: scale(0.9) translateY(20px);
+  transform-origin: bottom right;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
+  opacity: 0;
+}
+.chat-window.open {
+  display: flex; transform: scale(1) translateY(0); opacity: 1;
+}
+.chat-win-header {
+  padding: 18px 20px; background: linear-gradient(135deg, #1A1508, #2A1E08);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; gap: 12px;
+}
+.chat-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--bg); flex-shrink: 0;
+}
+.chat-win-info h4 { font-size: 0.95rem; color: var(--cream); font-weight: 600; }
+.chat-status { font-size: 0.72rem; color: #2ECC71; display: flex; align-items: center; gap: 5px; }
+.chat-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #2ECC71; animation: pulse 2s infinite; }
+.chat-win-close {
+  margin-left: auto; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--tr);
+}
+.chat-win-close:hover { background: rgba(255,255,255,0.15); color: var(--text); }
+.chat-messages { padding: 16px; display: flex; flex-direction: column; gap: 12px; height: 320px; overflow-y: auto; }
+.chat-messages::-webkit-scrollbar { width: 3px; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--gold-dark); }
+.chat-bubble {
+  max-width: 82%; padding: 12px 16px; border-radius: 18px;
+  font-size: 0.85rem; line-height: 1.5; animation: bubblePop 0.3s ease;
+}
+@keyframes bubblePop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.bubble-bot {
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px; align-self: flex-start;
+}
+.bubble-user {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--bg); font-weight: 500;
+  border-bottom-right-radius: 4px; align-self: flex-end;
+}
+.chat-typing {
+  display: flex; gap: 5px; align-items: center; padding: 12px 16px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; border-bottom-left-radius: 4px;
+  align-self: flex-start; width: 60px;
+}
+.typing-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--muted); animation: typing 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-6px); opacity: 1; } }
+.chat-suggestions {
+  padding: 8px 16px 4px; display: flex; gap: 6px; flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+}
+.chat-chip {
+  padding: 6px 12px; border-radius: 50px; font-size: 0.72rem;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); transition: var(--tr); cursor: pointer;
+}
+.chat-chip:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+.chat-input-area {
+  padding: 12px 14px; border-top: 1px solid var(--border);
+  display: flex; gap: 8px; align-items: center;
+}
+.chat-input {
+  flex: 1; background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 10px 16px;
+  color: var(--text); font-size: 0.85rem; outline: none;
+  font-family: var(--sans); transition: var(--tr);
+}
+.chat-input:focus { border-color: rgba(201,168,76,0.4); }
+.chat-send {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: var(--bg); display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: var(--tr);
+}
+.chat-send:hover { transform: scale(1.08); box-shadow: 0 4px 16px rgba(201,168,76,0.4); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--card); border: 1px solid var(--gold);
+  border-radius: 50px; padding: 12px 24px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.85rem; color: var(--text); z-index: 3000;
+  opacity: 0; transition: all 0.4s ease; pointer-events: none;
+  box-shadow: var(--shadow-gold);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast i { color: var(--gold); }
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 1100;
+  background: rgba(10,10,10,0.97); backdrop-filter: blur(20px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+  transform: translateX(100%); transition: transform 0.4s ease;
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a {
+  font-family: var(--serif); font-size: 2.2rem; color: var(--text);
+  transition: var(--tr);
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu-close {
+  position: absolute; top: 24px; right: 24px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text); display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: var(--tr);
+}
+.mobile-menu-close:hover { background: var(--gold); color: var(--bg); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .categories-grid { grid-template-columns: 1fr 1fr; }
+  .cat-card:first-child, .cat-card:last-child { grid-column: span 2; }
+  .about-section { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  nav { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 70px 5%; }
+  .categories-grid { grid-template-columns: 1fr; }
+  .cat-card:first-child, .cat-card:last-child { grid-column: span 1; height: 280px; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .about-features { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">Spirito <span>Italiano</span></div>
+  <div style="font-size:0.6rem;letter-spacing:5px;color:var(--muted);text-transform:uppercase;margin-top:-10px">Monopoli · Design</div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo">Spirito Italiano<sub>Monopoli · Design</sub></a>
+  <nav>
+    <a href="#categorie">Categorie</a>
+    <a href="#prodotti">Prodotti</a>
+    <a href="#brand">Brand</a>
+    <a href="#about">Chi Siamo</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <div class="header-actions">
+    <button class="header-btn" onclick="openCart()" aria-label="Carrello">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="header-btn hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#categorie" onclick="toggleMenu()">Categorie</a>
+  <a href="#prodotti" onclick="toggleMenu()">Prodotti</a>
+  <a href="#brand" onclick="toggleMenu()">Brand</a>
+  <a href="#about" onclick="toggleMenu()">Chi Siamo</a>
+  <a href="#contatti" onclick="toggleMenu()">Contatti</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Monopoli · Puglia · Dal 2005</div>
+    <h1 class="hero-title">Il tuo momento<br><span class="accent">speciale</span>, unico</h1>
+    <p class="hero-subtitle">Bomboniere di lusso, regali esclusivi e decorazioni natalizie. Scopri le collezioni HERVIT, EDG, EMO e molto altro nel cuore di Monopoli.</p>
+    <div class="hero-ctas">
+      <a href="#prodotti" class="btn-primary"><i class="fa-solid fa-sparkles"></i> Esplora i Prodotti</a>
+      <a href="#contatti" class="btn-outline"><i class="fa-solid fa-location-dot"></i> Visitaci in Negozio</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scorri</span><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <span>HERVIT</span><i class="fa-solid fa-diamond"></i>
+    <span>EDG ENZO DE GASPERI</span><i class="fa-solid fa-diamond"></i>
+    <span>EMO DESIGN</span><i class="fa-solid fa-diamond"></i>
+    <span>BOMBONIERE ESCLUSIVE</span><i class="fa-solid fa-diamond"></i>
+    <span>DECORAZIONI NATALIZIE</span><i class="fa-solid fa-diamond"></i>
+    <span>IDEE REGALO</span><i class="fa-solid fa-diamond"></i>
+    <span>MONOPOLI 70043</span><i class="fa-solid fa-diamond"></i>
+    <span>APERTO 6/7</span><i class="fa-solid fa-diamond"></i>
+    <span>HERVIT</span><i class="fa-solid fa-diamond"></i>
+    <span>EDG ENZO DE GASPERI</span><i class="fa-solid fa-diamond"></i>
+    <span>EMO DESIGN</span><i class="fa-solid fa-diamond"></i>
+    <span>BOMBONIERE ESCLUSIVE</span><i class="fa-solid fa-diamond"></i>
+    <span>DECORAZIONI NATALIZIE</span><i class="fa-solid fa-diamond"></i>
+    <span>IDEE REGALO</span><i class="fa-solid fa-diamond"></i>
+    <span>MONOPOLI 70043</span><i class="fa-solid fa-diamond"></i>
+    <span>APERTO 6/7</span><i class="fa-solid fa-diamond"></i>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categorie">
+  <div class="reveal">
+    <div class="section-label">Le Nostre Categorie</div>
+    <h2 class="section-title">Tutto per ogni<br>occasione speciale</h2>
+  </div>
+  <div class="categories-grid reveal">
+    <div class="cat-card cat-card-c1" onclick="filterProducts('bomboniere')">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-deco">💍</div>
+      <div class="cat-info">
+        <div class="cat-tag">Categoria</div>
+        <div class="cat-name">Bomboniere</div>
+        <div class="cat-count">Matrimonio · Battesimo · Comunione · Cresima</div>
+      </div>
+      <div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+    <div class="cat-card cat-card-c2" onclick="filterProducts('natale')">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-deco">🎄</div>
+      <div class="cat-info">
+        <div class="cat-tag">Stagionale</div>
+        <div class="cat-name">Decorazioni Natalizie</div>
+        <div class="cat-count">Alberi · Palline · Presepi · Luci</div>
+      </div>
+      <div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+    <div class="cat-card cat-card-c3" onclick="filterProducts('regali')">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-deco">🎁</div>
+      <div class="cat-info">
+        <div class="cat-tag">Sempre di Moda</div>
+        <div class="cat-name">Regali & Oggettistica</div>
+        <div class="cat-count">Per ogni occasione e ogni gusto</div>
+      </div>
+      <div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+    <div class="cat-card cat-card-c4" onclick="filterProducts('casa')">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-deco">🏡</div>
+      <div class="cat-info">
+        <div class="cat-tag">Design</div>
+        <div class="cat-name">Casa & Design</div>
+        <div class="cat-count">Accessori · Profumatori · Ceramiche</div>
+      </div>
+      <div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+    <div class="cat-card cat-card-c5" onclick="filterProducts('all')">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-deco">✨</div>
+      <div class="cat-info">
+        <div class="cat-tag">Collezioni</div>
+        <div class="cat-name">Novità &amp; Offerte</div>
+        <div class="cat-count">Le ultime arrivate e le promozioni del momento</div>
+      </div>
+      <div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="prodotti">
+  <div class="products-header">
+    <div class="reveal">
+      <div class="section-label">I Nostri Prodotti</div>
+      <h2 class="section-title">Scelti con amore,<br>per te</h2>
+    </div>
+    <div class="filter-tabs reveal" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">Tutti</button>
+      <button class="filter-tab" data-filter="bomboniere">Bomboniere</button>
+      <button class="filter-tab" data-filter="natale">Natale</button>
+      <button class="filter-tab" data-filter="regali">Regali</button>
+      <button class="filter-tab" data-filter="casa">Casa</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section" id="brand">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center">I Nostri Brand</div>
+    <h2 class="section-title">Firme d'eccellenza<br>italiana</h2>
+    <p class="section-sub" style="margin:0 auto 1rem;text-align:center">Distribuiamo i marchi più prestigiosi del settore regalo e decorazione</p>
+  </div>
+  <div class="brands-grid reveal">
+    <div class="brand-card">
+      <div class="brand-name">HERVIT</div>
+      <div class="brand-sub">Creations · Dal 1980</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-name">EDG</div>
+      <div class="brand-sub">Enzo De Gasperi</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-name">EMO</div>
+      <div class="brand-sub">Design Collection</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-name" style="font-size:1rem;letter-spacing:2px">GUZZINI</div>
+      <div class="brand-sub">Casa & Tavola</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-name" style="font-size:1rem;letter-spacing:1px">Thun</div>
+      <div class="brand-sub">Ceramiche · Puglia</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual reveal-left">
+    <div class="about-visual-bg"></div>
+    <div class="about-deco">🇮🇹</div>
+    <div class="about-badge">
+      <div class="badge-num">21K</div>
+      <div class="badge-txt">Follower Instagram</div>
+    </div>
+    <div class="about-visual-content">
+      <div class="about-stat">
+        <span class="stat-number">20+</span>
+        <span class="stat-label">Anni di esperienza</span>
+      </div>
+      <div class="about-stat" style="margin-bottom:0">
+        <span class="stat-number">4.781</span>
+        <span class="stat-label">Post pubblicati</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-text reveal-right">
+    <div class="section-label">Chi Siamo</div>
+    <h2 class="section-title">Il tuo negozio di<br>fiducia a Monopoli</h2>
+    <p>Spirito Italiano è il punto di riferimento per bomboniere, regali ed oggettistica di lusso nel cuore di Monopoli, in Puglia. Con oltre vent'anni di passione e dedizione, ti aiutiamo a scegliere il regalo perfetto per ogni momento della vita.</p>
+    <p>Distribuiamo i brand più prestigiosi — HERVIT Creations, EDG Enzo De Gasperi, EMO Design — con una curata selezione che unisce eleganza italiana e qualità artigianale.</p>
+    <div class="about-features">
+      <div class="about-feat">
+        <i class="fa-solid fa-gem feat-icon"></i>
+        <div class="feat-text"><strong>Qualità Premium</strong><span>Solo brand selezionati di eccellenza</span></div>
+      </div>
+      <div class="about-feat">
+        <i class="fa-solid fa-truck feat-icon"></i>
+        <div class="feat-text"><strong>Spedizione Sicura</strong><span>Consegna in tutta Italia</span></div>
+      </div>
+      <div class="about-feat">
+        <i class="fa-solid fa-heart feat-icon"></i>
+        <div class="feat-text"><strong>Consulenza Gratuita</strong><span>Ti aiutiamo a scegliere</span></div>
+      </div>
+      <div class="about-feat">
+        <i class="fa-solid fa-rotate-left feat-icon"></i>
+        <div class="feat-text"><strong>Resi Facili</strong><span>30 giorni per cambiare idea</span></div>
+      </div>
+    </div>
+    <div class="about-info">
+      <div class="info-item"><i class="fa-solid fa-location-dot"></i><span>Via Cosimo Pisonio, 60 · Monopoli 70043</span></div>
+      <div class="info-item"><i class="fa-solid fa-clock"></i><span>9:00–13:00 | 16:30–20:30 · Aperto 6/7</span></div>
+      <div class="info-item"><i class="fa-brands fa-instagram"></i><span>@spiritoitalianod · 21,6K follower</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="recensioni">
+  <div class="reveal">
+    <div class="section-label">Recensioni</div>
+    <h2 class="section-title">Cosa dicono i<br>nostri clienti</h2>
+  </div>
+  <div class="testimonials-grid" id="testiGrid"></div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center">Newsletter</div>
+    <h2 class="section-title" style="font-size:2rem">Resta aggiornato sulle novità</h2>
+    <p>Iscriviti e ricevi in anteprima le nuove collezioni, promozioni esclusive e idee regalo.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="La tua email..." required>
+      <button type="submit">Iscriviti</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contatti">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Spirito Italiano<sub>Monopoli · Design</sub></div>
+      <p class="footer-desc">Il tuo negozio di bomboniere, regali e decorazioni natalizie a Monopoli. Eleganza italiana per ogni momento speciale.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/spiritoitalianod/" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/spirito.italiano/" target="_blank" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/39" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Categorie</h4>
+      <ul>
+        <li><a href="#prodotti"><i class="fa-solid fa-chevron-right"></i>Bomboniere</a></li>
+        <li><a href="#prodotti"><i class="fa-solid fa-chevron-right"></i>Decorazioni Natalizie</a></li>
+        <li><a href="#prodotti"><i class="fa-solid fa-chevron-right"></i>Regali & Oggettistica</a></li>
+        <li><a href="#prodotti"><i class="fa-solid fa-chevron-right"></i>Casa & Design</a></li>
+        <li><a href="#prodotti"><i class="fa-solid fa-chevron-right"></i>Novità & Offerte</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informazioni</h4>
+      <ul>
+        <li><a href="#about"><i class="fa-solid fa-chevron-right"></i>Chi Siamo</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Spedizioni</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Resi & Cambi</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Privacy Policy</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Termini di Servizio</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contatti</h4>
+      <div class="footer-contact">
+        <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Via Cosimo Pisonio, 60<br>Monopoli (BA) 70043</span></div>
+        <div class="contact-item"><i class="fa-solid fa-clock"></i><span>Lun–Sab: 9:00–13:00<br>16:30–20:30</span></div>
+        <div class="contact-item"><i class="fa-solid fa-envelope"></i><span>info@spiritoitaliano.it</span></div>
+        <div class="contact-item"><i class="fa-brands fa-instagram"></i><span>@spiritoitalianod</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>Spirito Italiano</span> Monopoli · Tutti i diritti riservati · P.IVA 00000000000</div>
+    <div class="footer-payments">
+      <div class="payment-icon">VISA</div>
+      <div class="payment-icon">Mastercard</div>
+      <div class="payment-icon">PayPal</div>
+      <div class="payment-icon">Bonifico</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fa-solid fa-bag-shopping" style="color:var(--gold);margin-right:8px"></i>Il tuo Carrello</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <p>Il carrello è vuoto</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotale</span>
+      <strong id="cartTotal">€0,00</strong>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">
+      <i class="fa-solid fa-lock"></i> Procedi all'Acquisto
+    </button>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button class="chat-fab" onclick="toggleChat()" id="chatFab">
+  <i class="fa-solid fa-comments"></i>
+  <div class="chat-notif"></div>
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-win-header">
+    <div class="chat-avatar">✨</div>
+    <div class="chat-win-info">
+      <h4>Assistente Spirito Italiano</h4>
+      <div class="chat-status">Online ora</div>
+    </div>
+    <button class="chat-win-close" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-suggestions" id="chatChips">
+    <button class="chat-chip" onclick="sendChip('Orari negozio')">🕐 Orari</button>
+    <button class="chat-chip" onclick="sendChip('Dove siete?')">📍 Dove siete</button>
+    <button class="chat-chip" onclick="sendChip('Bomboniere matrimonio')">💍 Bomboniere</button>
+    <button class="chat-chip" onclick="sendChip('Spedizioni')">📦 Spedizioni</button>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Scrivi un messaggio..." onkeydown="chatKeydown(event)">
+    <button class="chat-send" onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
