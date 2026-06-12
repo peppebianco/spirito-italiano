@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spirito Italiano – Monopoli | Bomboniere, Regali & Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -248,10 +249,10 @@ section { padding: 100px 5%; }
 }
 .cat-deco {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -70%);
-  font-size: 4rem; opacity: 0.12;
+  font-size: 5rem; color: var(--gold); opacity: 0.1;
   transition: var(--tr);
 }
-.cat-card:hover .cat-deco { opacity: 0.22; transform: translate(-50%, -75%) scale(1.1); }
+.cat-card:hover .cat-deco { opacity: 0.2; transform: translate(-50%, -75%) scale(1.1); }
 .cat-info {
   position: absolute; bottom: 0; left: 0; right: 0;
   padding: 28px 32px; z-index: 1;
@@ -303,12 +304,14 @@ section { padding: 100px 5%; }
 }
 .product-img-bg { position: absolute; inset: 0; transition: transform 0.5s ease; }
 .product-card:hover .product-img-bg { transform: scale(1.05); }
-.product-emoji {
+.product-icon {
   position: relative; z-index: 1;
-  font-size: 4.5rem; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+  font-size: 3.2rem; color: var(--gold);
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 20px rgba(201,168,76,0.35));
   transition: var(--tr);
 }
-.product-card:hover .product-emoji { transform: scale(1.1) translateY(-4px); }
+.product-card:hover .product-icon { transform: scale(1.1) translateY(-4px); opacity: 1; }
 .product-badge {
   position: absolute; top: 14px; left: 14px; z-index: 2;
   padding: 5px 12px; border-radius: 50px; font-size: 0.68rem;
@@ -856,7 +859,7 @@ footer {
     <div class="cat-card cat-card-c1" onclick="filterProducts('bomboniere')">
       <div class="cat-bg"></div>
       <div class="cat-overlay"></div>
-      <div class="cat-deco">💍</div>
+      <div class="cat-deco"><i class="fa-solid fa-ring"></i></div>
       <div class="cat-info">
         <div class="cat-tag">Categoria</div>
         <div class="cat-name">Bomboniere</div>
@@ -867,7 +870,7 @@ footer {
     <div class="cat-card cat-card-c2" onclick="filterProducts('natale')">
       <div class="cat-bg"></div>
       <div class="cat-overlay"></div>
-      <div class="cat-deco">🎄</div>
+      <div class="cat-deco"><i class="fa-solid fa-tree"></i></div>
       <div class="cat-info">
         <div class="cat-tag">Stagionale</div>
         <div class="cat-name">Decorazioni Natalizie</div>
@@ -878,7 +881,7 @@ footer {
     <div class="cat-card cat-card-c3" onclick="filterProducts('regali')">
       <div class="cat-bg"></div>
       <div class="cat-overlay"></div>
-      <div class="cat-deco">🎁</div>
+      <div class="cat-deco"><i class="fa-solid fa-gift"></i></div>
       <div class="cat-info">
         <div class="cat-tag">Sempre di Moda</div>
         <div class="cat-name">Regali & Oggettistica</div>
@@ -889,7 +892,7 @@ footer {
     <div class="cat-card cat-card-c4" onclick="filterProducts('casa')">
       <div class="cat-bg"></div>
       <div class="cat-overlay"></div>
-      <div class="cat-deco">🏡</div>
+      <div class="cat-deco"><i class="fa-solid fa-house"></i></div>
       <div class="cat-info">
         <div class="cat-tag">Design</div>
         <div class="cat-name">Casa & Design</div>
@@ -900,7 +903,7 @@ footer {
     <div class="cat-card cat-card-c5" onclick="filterProducts('all')">
       <div class="cat-bg"></div>
       <div class="cat-overlay"></div>
-      <div class="cat-deco">✨</div>
+      <div class="cat-deco"><i class="fa-solid fa-star"></i></div>
       <div class="cat-info">
         <div class="cat-tag">Collezioni</div>
         <div class="cat-name">Novità &amp; Offerte</div>
@@ -964,7 +967,7 @@ footer {
 <section class="about-section" id="about">
   <div class="about-visual reveal-left">
     <div class="about-visual-bg"></div>
-    <div class="about-deco">🇮🇹</div>
+    <div class="about-deco"><i class="fa-solid fa-award"></i></div>
     <div class="about-badge">
       <div class="badge-num">21K</div>
       <div class="badge-txt">Follower Instagram</div>
@@ -1117,7 +1120,7 @@ footer {
 </button>
 <div class="chat-window" id="chatWindow">
   <div class="chat-win-header">
-    <div class="chat-avatar">✨</div>
+    <div class="chat-avatar"><i class="fa-solid fa-comments"></i></div>
     <div class="chat-win-info">
       <h4>Assistente Spirito Italiano</h4>
       <div class="chat-status">Online ora</div>
@@ -1126,10 +1129,10 @@ footer {
   </div>
   <div class="chat-messages" id="chatMessages"></div>
   <div class="chat-suggestions" id="chatChips">
-    <button class="chat-chip" onclick="sendChip('Orari negozio')">🕐 Orari</button>
-    <button class="chat-chip" onclick="sendChip('Dove siete?')">📍 Dove siete</button>
-    <button class="chat-chip" onclick="sendChip('Bomboniere matrimonio')">💍 Bomboniere</button>
-    <button class="chat-chip" onclick="sendChip('Spedizioni')">📦 Spedizioni</button>
+    <button class="chat-chip" onclick="sendChip('Orari negozio')"><i class="fa-regular fa-clock"></i> Orari</button>
+    <button class="chat-chip" onclick="sendChip('Dove siete?')"><i class="fa-solid fa-location-dot"></i> Dove siete</button>
+    <button class="chat-chip" onclick="sendChip('Bomboniere matrimonio')"><i class="fa-solid fa-ring"></i> Bomboniere</button>
+    <button class="chat-chip" onclick="sendChip('Spedizioni')"><i class="fa-solid fa-truck"></i> Spedizioni</button>
   </div>
   <div class="chat-input-area">
     <input class="chat-input" id="chatInput" type="text" placeholder="Scrivi un messaggio..." onkeydown="chatKeydown(event)">
